@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Placement Officer Dashboard | PlacementPilot</title>
+    <link rel="stylesheet" href="style.css?v=20261210-9" />
+  </head>
+  <body class="dashboard-page role-page" data-role="officer">
+    <div class="dashboard-shell">
+      <header class="dashboard-topbar"><a class="dashboard-brand" href="index.html"><span class="brand-mark">P</span><span><strong>PlacementPilot</strong><small>Institution operations</small></span></a><nav class="dashboard-nav"><a class="active" href="#overview">Overview</a><a href="#students">Students</a><a href="#employers">Employers</a><a href="#drives">Placement drives</a><a href="quest.html">Quest</a></nav><button id="logoutButton" class="outline-btn" type="button">Log out</button></header>
+      <main class="dashboard-main">
+        <section class="dashboard-welcome" id="overview"><div><span class="eyebrow">Placement officer dashboard</span><h1>Coordinate stronger campus outcomes.</h1><p>Monitor student readiness, employer participation, and placement progress across your institution.</p></div><div class="profile-progress"><div class="progress-ring"><span>86%</span></div><div><strong>Placement readiness</strong><span>Institution overview</span></div></div></section>
+        <section class="workspace-metrics"><div><strong>1,284</strong><span>Registered students</span></div><div><strong>86%</strong><span>Eligible for drives</span></div><div><strong>42</strong><span>Active employers</span></div><div><strong>71.6%</strong><span>Offer conversion</span></div></section>
+        <section class="dashboard-layout"><div class="dashboard-column"><article class="dashboard-card" id="students"><div class="card-heading"><div><span class="eyebrow subtle">Student profiles</span><h2>Skills and eligibility directory</h2></div><label class="search-field"><span>⌕</span><input id="skillSearch" type="search" placeholder="Search skills or students" /></label></div><p class="evaluation-intro">Review every registered student, not only students who are already placed.</p><div class="candidate-list" id="candidateList"></div></article></div><aside class="dashboard-column side-column"><article class="dashboard-card" id="employers"><div class="card-heading"><div><span class="eyebrow subtle">Employer relations</span><h2>Active partners</h2></div></div><div class="snapshot-grid"><div><strong>42</strong><span>Partner companies</span></div><div><strong>18</strong><span>Upcoming drives</span></div><div><strong>12</strong><span>New requests</span></div><div><strong>71%</strong><span>Offer conversion</span></div></div></article><article class="dashboard-card tip-card" id="drives"><span class="tip-icon">✦</span><div><strong>Officer action</strong><p>Review eligibility criteria before approving the next campus hiring drive.</p></div></article></aside></section>
+      </main>
+    </div>
+    <dialog id="roleOnboardingDialog" class="profile-dialog onboarding-dialog">
+      <form id="roleOnboardingForm">
+        <div class="dialog-heading"><div><span class="eyebrow subtle">First-time setup</span><h2>Complete your TPO profile</h2></div></div>
+        <label>Full name<input id="onboardingName" name="name" required maxlength="120" /></label>
+        <div class="form-two-col">
+          <label>Institute name<input id="onboardingOrganization" name="organization" required maxlength="120" /></label>
+          <label>College name<input id="onboardingCollege" name="college" required maxlength="120" /></label>
+        </div>
+        <div class="form-two-col">
+          <label>Degree / TPO qualification<input id="onboardingQualification" name="qualification" required maxlength="120" /></label>
+          <label>Department<input id="onboardingDepartment" name="department" required maxlength="120" /></label>
+        </div>
+        <label>Institute address<textarea id="onboardingAddress" name="address" rows="3" maxlength="500" required></textarea></label>
+        <label>Phone number<input id="onboardingPhone" name="phoneNumber" type="tel" autocomplete="tel" inputmode="tel" pattern="\+[1-9][0-9]{7,14}" maxlength="16" placeholder="+919876543210" required /></label>
+        <fieldset class="cgpa-fieldset">
+          <legend>Phone verification</legend>
+          <p class="label-note">Verify your number to enable SMS password recovery. You can continue with email recovery if you skip verification.</p>
+          <button id="sendOnboardingPhoneCode" class="secondary-btn full-width" type="button">Send verification code</button>
+          <label id="onboardingPhoneCodeField" hidden>Six-digit SMS verification code<input id="onboardingPhoneCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" /></label>
+          <button id="verifyOnboardingPhoneCode" class="gold-btn full-width" type="button" hidden>Verify phone</button>
+          <p id="onboardingPhoneStatus" class="recovery-status" role="status" aria-live="polite"></p>
+        </fieldset>
+        <button class="gold-btn full-width" type="submit">Save TPO profile</button>
+      </form>
+    </dialog>
+    <script src="data.js?v=20261210-2"></script>
+    <script src="database.js?v=20261210-2"></script>
+    <script src="theme.js?v=20260908-3"></script>
+    <script src="sound.js"></script>
+    <script src="auth-api.js?v=20261210-1"></script>
+    <script src="role-dashboard.js?v=20261210-7"></script>
+  </body>
+</html>

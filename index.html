@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="PlacementPilot is a premium placement management platform for students, recruiters, and placement officers."
+    />
+    <title>PlacementPilot | Placement Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=20261210-6" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-mark">P</div>
+          <div>
+            <p class="brand-name">PlacementPilot</p>
+            <span class="brand-tag">Campus intelligence</span>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#overview">Overview</a>
+          <a href="#matches">Matches</a>
+          <a href="#analytics">Analytics</a>
+          <a href="#alerts">Alerts</a>
+        </nav>
+
+        <button id="headerCta" type="button" class="nav-cta">Access Profile</button>
+      </header>
+
+      <main id="appMain" class="main-shell">
+        <section class="hero-section" id="overview">
+          <div class="hero-copy">
+            <span class="eyebrow">Smart placement management</span>
+            <h1>Turn every opportunity into a measurable placement advantage.</h1>
+            <p>
+              A professional placement platform for students, recruiters and placement officers to
+              streamline hiring, improve candidate visibility and drive stronger outcomes.
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="primary-btn" data-scroll-target="#matches">Explore platform</button>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-box">
+                <strong data-target="94.2" data-suffix="%" data-decimals="1">0%</strong>
+                <span>Placement rate</span>
+                <em>+12.8%</em>
+              </div>
+              <div class="stat-box">
+                <strong data-target="248" data-suffix="">0</strong>
+                <span>Active roles</span>
+                <em>+38</em>
+              </div>
+              <div class="stat-box">
+                <strong data-target="1.8" data-suffix="k" data-decimals="1">0k</strong>
+                <span>AI matches</span>
+                <em>+26%</em>
+              </div>
+              <div class="stat-box">
+                <strong data-target="690" data-suffix="">0</strong>
+                <span>Interviews</span>
+                <em>+91</em>
+              </div>
+            </div>
+          </div>
+
+          <div id="login" class="auth-panel">
+            <div id="authCard" class="auth-card">
+              <div class="auth-surface">
+                <div class="auth-header">
+                  <div>
+                    <h2 id="authTitle">Sign in</h2>
+                  </div>
+                  <div class="mode-toggle" aria-label="Authentication mode">
+                    <button id="loginTab" type="button" class="active">Login</button>
+                    <button id="registerTab" type="button">Register</button>
+                  </div>
+                </div>
+
+                <div class="form-frame">
+                  <form id="loginForm" class="auth-form">
+                    <label>
+                      Email address
+                      <input id="loginEmail" type="email" required />
+                    </label>
+                    <label>
+                      Password
+                      <input id="loginPassword" type="password" required />
+                    </label>
+                    <label>
+                      Sign in as
+                      <select id="loginRole">
+                        <option value="student">Candidate</option>
+                        <option value="officer">College placement officer</option>
+                        <option value="hr">Company HR</option>
+                      </select>
+                    </label>
+                    <div class="form-meta">
+                      <label class="remember-option" for="rememberMe">
+                        <input id="rememberMe" name="rememberMe" type="checkbox" checked />
+                        Remember me
+                      </label>
+                      <a href="forgot-password.html">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="primary-btn full-width">Enter dashboard</button>
+                  </form>
+
+                  <form id="registerForm" class="auth-form hidden">
+                    <label>
+                      Full name
+                      <input id="registerName" type="text" required />
+                    </label>
+                    <label>
+                      Email address
+                      <input id="registerEmail" type="email" required />
+                    </label>
+                    <label>
+                      Password
+                      <input id="registerPassword" type="password" required />
+                    </label>
+                    <label>
+                      Role
+                      <select id="registerRole">
+                        <option value="student">Candidate</option>
+                        <option value="hr">Company HR</option>
+                        <option value="officer">College placement officer (TPO)</option>
+                      </select>
+                    </label>
+                    <button type="submit" class="primary-btn full-width">Create profile</button>
+                  </form>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="trust-bar" aria-label="Employer list">
+          <span class="trust-label">Trusted by leading employers</span>
+          <div class="logo-marquee" aria-label="Employer marquee">
+            <div class="logo-track">
+              <span>Google</span>
+              <span>Microsoft</span>
+              <span>Amazon</span>
+              <span>Infosys</span>
+              <span>Cognizant</span>
+              <span>Goldman Sachs</span>
+              <span>Google</span>
+              <span>Microsoft</span>
+              <span>Amazon</span>
+              <span>Infosys</span>
+              <span>Cognizant</span>
+              <span>Goldman Sachs</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="feature-grid" aria-label="Platform features">
+          <article class="feature-card">
+            <div class="feature-icon"></div>
+            <h3>Smart resume intelligence</h3>
+            <p>AI-driven profile scoring highlights the strongest matches and surfaces skill gaps before interviews begin.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"></div>
+            <h3>24/7 Job Support</h3>
+            <p>Get smart AI support anytime with role guidance, application insights and practical help throughout your job search.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"></div>
+            <h3>Company Quest</h3>
+            <p>Solve company challenges, submit your work, and earn ranking points when it is verified.</p>
+          </article>
+        </section>
+
+        <section class="insight-strip" aria-label="Operational summary">
+          <div class="strip-box accent">
+            <span>Campus readiness</span>
+            <strong>87%</strong>
+          </div>
+          <div class="strip-box">
+            <span>Top skill demand</span>
+            <strong>AI &amp; Data</strong>
+          </div>
+          <div class="strip-box">
+            <span>Avg. response</span>
+            <strong>2.4 days</strong>
+          </div>
+          <div class="strip-box">
+            <span>Offer conversion</span>
+            <strong>71.6%</strong>
+          </div>
+        </section>
+
+        <section class="role-section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Live workspace</span>
+              <h3>Placement intelligence by stakeholder</h3>
+            </div>
+            <div class="role-tabs" aria-label="Role switcher">
+              <button class="role-tab active" type="button" data-role="student">student</button>
+              <button class="role-tab" type="button" data-role="hr">company HR</button>
+              <button class="role-tab" type="button" data-role="officer">placement officer</button>
+            </div>
+          </div>
+
+          <div class="role-content">
+            <div class="role-copy">
+              <h4 id="roleHeadline">Your placement journey, intelligently guided.</h4>
+              <p id="roleText">
+                Track skills, refine your resume and stay aligned with the roles that best match your profile and ambitions.
+              </p>
+              <ul id="roleList">
+                <li>Resume intelligence</li>
+                <li>Skill gap analysis</li>
+                <li>Company Quest</li>
+              </ul>
+            </div>
+
+            <div class="role-mini-panel">
+              <div class="mini-graph">
+                <span class="line one"></span>
+                <span class="line two"></span>
+                <span class="line three"></span>
+              </div>
+              <div class="mini-metrics">
+                <div>
+                  <strong>1,284</strong>
+                  <span>Profiles</span>
+                </div>
+                <div>
+                  <strong>42</strong>
+                  <span>Live roles</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid" id="matches">
+          <div class="panel large-panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow subtle">Best matches</span>
+                <h3>AI-curated opportunities</h3>
+              </div>
+              <button type="button" class="ghost-btn">View all</button>
+            </div>
+
+            <div class="match-list">
+              <div class="match-item">
+                <div class="company-badge">Go</div>
+                <div class="match-copy">
+                  <strong>Google</strong>
+                  <span>Software Engineer · Final round</span>
+                </div>
+                <div class="match-score">96%</div>
+              </div>
+              <div class="match-item">
+                <div class="company-badge">Mi</div>
+                <div class="match-copy">
+                  <strong>Microsoft</strong>
+                  <span>Product Analyst · Interview II</span>
+                </div>
+                <div class="match-score">92%</div>
+              </div>
+              <div class="match-item">
+                <div class="company-badge">Am</div>
+                <div class="match-copy">
+                  <strong>Amazon</strong>
+                  <span>SDE Intern · Shortlist ready</span>
+                </div>
+                <div class="match-score">89%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel analytics-panel" id="analytics">
+            <div class="panel-header compact">
+              <div>
+                <span class="eyebrow subtle">Performance</span>
+                <h3>Placement trend</h3>
+              </div>
+            </div>
+
+            <div class="chart" aria-label="Analytics chart">
+              <span style="height: 48%"></span>
+              <span style="height: 62%"></span>
+              <span style="height: 54%"></span>
+              <span style="height: 76%"></span>
+              <span style="height: 70%"></span>
+              <span style="height: 89%"></span>
+              <span style="height: 96%"></span>
+            </div>
+
+            <div class="chart-legend">
+              <span>Jan</span>
+              <span>Feb</span>
+              <span>Mar</span>
+              <span>Apr</span>
+              <span>May</span>
+              <span>Jun</span>
+              <span>Jul</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="lower-grid">
+          <div class="panel">
+            <div class="panel-header compact">
+              <div>
+                <span class="eyebrow subtle">Company HR view</span>
+                <h3>Open job postings</h3>
+              </div>
+            </div>
+
+            <div class="job-list">
+              <div class="job-card">
+                <div>
+                  <strong>Infosys</strong>
+                  <span>Full-time</span>
+                </div>
+                <div>
+                  <small>Bengaluru</small>
+                  <b>92%</b>
+                </div>
+              </div>
+              <div class="job-card">
+                <div>
+                  <strong>TCS Digital</strong>
+                  <span>Campus drive</span>
+                </div>
+                <div>
+                  <small>Hyderabad</small>
+                  <b>88%</b>
+                </div>
+              </div>
+              <div class="job-card">
+                <div>
+                  <strong>Cognizant</strong>
+                  <span>Graduate role</span>
+                </div>
+                <div>
+                  <small>Pune</small>
+                  <b>91%</b>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="alerts">
+            <div class="panel-header compact">
+              <div>
+                <span class="eyebrow subtle">Alerts center</span>
+                <h3>Priority notifications</h3>
+              </div>
+            </div>
+
+            <div class="activity-list">
+              <div class="activity-item good">
+                <span class="pulse-dot"></span>
+                <div>
+                  <strong>AI resume alignment</strong>
+                  <span>6 profile gaps closed this week</span>
+                </div>
+              </div>
+              <div class="activity-item neutral">
+                <span class="pulse-dot"></span>
+                <div>
+                  <strong>New job alert</strong>
+                  <span>Data analyst roles added by 12 companies</span>
+                </div>
+              </div>
+              <div class="activity-item alert">
+                <span class="pulse-dot"></span>
+                <div>
+                  <strong>Interview reminder</strong>
+                  <span>2 slots open tomorrow for 11:00 AM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="database.js"></script>
+    <script src="theme.js?v=20260908-3"></script>
+    <script src="auth-api.js?v=20261210-2"></script>
+    <script src="script.js?v=20261210-5"></script>
+  </body>
+</html>

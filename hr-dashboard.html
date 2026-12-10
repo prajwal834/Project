@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Company HR Dashboard | PlacementPilot</title>
+    <link rel="stylesheet" href="style.css?v=20261210-9" />
+  </head>
+  <body class="dashboard-page role-page" data-role="hr">
+    <div class="dashboard-shell">
+      <header class="dashboard-topbar"><a class="dashboard-brand" href="index.html"><span class="brand-mark">P</span><span><strong>PlacementPilot</strong><small>Recruitment operations</small></span></a><nav class="dashboard-nav"><a class="active" href="#overview">Hiring overview</a><a href="#candidates">Candidates</a><a href="#roles">Open roles</a><a href="#interviews">Interviews</a><a href="quest.html">Quest</a></nav><button id="logoutButton" class="outline-btn" type="button">Log out</button></header>
+      <main class="dashboard-main">
+        <section class="dashboard-welcome" id="overview"><div><span class="eyebrow">Company HR dashboard</span><h1>Build your campus hiring pipeline.</h1><p>Compare eligible student profiles, manage open roles, and move the strongest candidates into interviews.</p></div><div class="profile-progress"><div class="progress-ring"><span>92%</span></div><div><strong>Hiring progress</strong><span>Microsoft campus team</span></div></div></section>
+        <section class="workspace-metrics"><div><strong>248</strong><span>Applications</span></div><div><strong>86</strong><span>Eligible profiles</span></div><div><strong>12</strong><span>Open roles</span></div><div><strong>24</strong><span>Interviews scheduled</span></div></section>
+        <section class="dashboard-layout"><div class="dashboard-column"><article class="dashboard-card" id="candidates"><div class="card-heading"><div><span class="eyebrow subtle">Candidate profiles</span><h2>Skills and eligibility review</h2></div><label class="search-field"><span>⌕</span><input id="skillSearch" type="search" placeholder="Search skills or candidates" /></label></div><p class="evaluation-intro">Find students by skill, review their academic record, and identify the best match for your open roles.</p><div class="candidate-list" id="candidateList"></div></article></div><aside class="dashboard-column side-column"><article class="dashboard-card" id="roles"><div class="card-heading"><div><span class="eyebrow subtle">Hiring pipeline</span><h2>Company activity</h2></div></div><div class="snapshot-grid"><div><strong>12</strong><span>Open roles</span></div><div><strong>86</strong><span>Shortlisted</span></div><div><strong>24</strong><span>Interviews</span></div><div><strong>9</strong><span>Offers ready</span></div></div></article><article class="dashboard-card tip-card" id="interviews"><span class="tip-icon">✦</span><div><strong>HR action</strong><p>Review the strongest eligible profiles before confirming the next interview panel.</p></div></article></aside></section>
+      </main>
+    </div>
+    <dialog id="roleOnboardingDialog" class="profile-dialog onboarding-dialog">
+      <form id="roleOnboardingForm">
+        <div class="dialog-heading"><div><span class="eyebrow subtle">First-time setup</span><h2>Complete your company profile</h2></div></div>
+        <div class="form-two-col">
+          <label>Contact name<input id="onboardingName" name="name" required maxlength="120" /></label>
+          <label>Company name<input id="onboardingOrganization" name="organization" required maxlength="120" /></label>
+        </div>
+        <label>Job title / qualification<input id="onboardingQualification" name="qualification" required maxlength="120" /></label>
+        <label>Hiring roles and departments<textarea id="onboardingHiringRoles" name="hiringRoles" rows="3" maxlength="500" required></textarea></label>
+        <label>Company address<textarea id="onboardingAddress" name="address" rows="3" maxlength="500" required></textarea></label>
+        <label>Company website (optional)<input id="onboardingWebsite" name="website" type="url" maxlength="200" /></label>
+        <label>Phone number<input id="onboardingPhone" name="phoneNumber" type="tel" autocomplete="tel" inputmode="tel" pattern="\+[1-9][0-9]{7,14}" maxlength="16" placeholder="+919876543210" required /></label>
+        <fieldset class="cgpa-fieldset">
+          <legend>Phone verification</legend>
+          <p class="label-note">Verify your number to enable SMS password recovery. You can continue with email recovery if you skip verification.</p>
+          <button id="sendOnboardingPhoneCode" class="secondary-btn full-width" type="button">Send verification code</button>
+          <label id="onboardingPhoneCodeField" hidden>Six-digit SMS verification code<input id="onboardingPhoneCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" /></label>
+          <button id="verifyOnboardingPhoneCode" class="gold-btn full-width" type="button" hidden>Verify phone</button>
+          <p id="onboardingPhoneStatus" class="recovery-status" role="status" aria-live="polite"></p>
+        </fieldset>
+        <button class="gold-btn full-width" type="submit">Save company profile</button>
+      </form>
+    </dialog>
+    <script src="data.js?v=20261210-2"></script>
+    <script src="database.js?v=20261210-2"></script>
+    <script src="theme.js?v=20260908-3"></script>
+    <script src="sound.js"></script>
+    <script src="auth-api.js?v=20261210-1"></script>
+    <script src="role-dashboard.js?v=20261210-7"></script>
+  </body>
+</html>

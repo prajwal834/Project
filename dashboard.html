@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PlacementPilot student and company placement dashboard." />
+    <title>Dashboard | PlacementPilot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=20260908-2" />
+  </head>
+  <body class="dashboard-page">
+    <div class="dashboard-shell">
+      <header class="dashboard-topbar">
+        <a class="dashboard-brand" href="index.html" aria-label="Back to PlacementPilot home">
+          <span class="brand-mark">P</span>
+          <span><strong>PlacementPilot</strong><small>Professional network</small></span>
+        </a>
+        <nav class="dashboard-nav" aria-label="Dashboard navigation">
+          <a class="active" href="#feed">Home</a>
+          <a href="#companies">Companies</a>
+          <a href="#jobs">Jobs</a>
+          <a href="#profile">My profile</a>
+        </nav>
+        <div class="dashboard-actions">
+          <button id="notificationButton" class="icon-button" type="button" aria-label="Show notifications">&#9673;</button>
+          <button id="logoutButton" class="outline-btn" type="button">Log out</button>
+        </div>
+      </header>
+
+      <main class="dashboard-main">
+        <section class="dashboard-welcome" id="feed">
+          <div>
+            <span class="eyebrow">Your placement workspace</span>
+            <h1 id="dashboardTitle">Build your professional presence.</h1>
+            <p id="dashboardDescription">Connect with leading companies, present your strengths and discover roles that fit your future.</p>
+          </div>
+          <div class="profile-progress">
+            <div class="progress-ring"><span id="profilePercent">68%</span></div>
+            <div><strong>Profile strength</strong><span id="profileHint">Complete your profile to stand out.</span></div>
+          </div>
+        </section>
+
+        <section class="role-workspace" id="roleWorkspace" hidden>
+          <div class="role-workspace-header">
+            <div><span class="eyebrow subtle" id="workspaceEyebrow">Operations workspace</span><h2 id="workspaceTitle">Placement operations</h2><p id="workspaceDescription"></p></div>
+            <span class="role-badge" id="workspaceBadge"></span>
+          </div>
+          <div class="workspace-metrics" id="workspaceMetrics"></div>
+        </section>
+
+        <section class="dashboard-layout">
+          <div class="dashboard-column">
+            <article class="dashboard-card profile-card" id="profile">
+              <div class="profile-cover"></div>
+              <div class="profile-body">
+                <div class="profile-avatar" id="profileAvatar">AM</div>
+                <div class="profile-heading">
+                  <div><h2 id="profileName">Aisha Mehta</h2><p id="profileHeadline">Computer Science student | Future software engineer</p></div>
+                  <button id="editProfileButton" class="gold-btn" type="button">Edit profile</button>
+                </div>
+                <div class="profile-meta"><span id="profileOrganization">IIIT Vadodara</span><span>•</span><span id="profileLocation">Vadodara, India</span><span>•</span><span id="profileRole">Student</span></div>
+                <div class="profile-skills" id="profileSkills"><span>JavaScript</span><span>Data structures</span><span>React</span><span>SQL</span></div>
+              </div>
+            </article>
+
+            <article class="dashboard-card" id="companies">
+              <div class="card-heading"><div><span class="eyebrow subtle">Company directory</span><h2>Explore leading employers</h2></div><label class="search-field"><span>⌕</span><input id="companySearch" type="search" placeholder="Search companies" /></label></div>
+              <div class="company-grid" id="companyGrid"></div>
+            </article>
+
+            <article class="dashboard-card" id="jobs">
+              <div class="card-heading"><div><span class="eyebrow subtle">Recommended for you</span><h2>Roles that match your profile</h2></div><button class="text-btn" type="button">View all jobs</button></div>
+              <div class="job-feed" id="jobFeed"></div>
+            </article>
+
+            <article class="dashboard-card evaluation-card" id="evaluationPanel">
+              <div class="card-heading"><div><span class="eyebrow subtle">Evaluator workspace</span><h2>Candidate eligibility review</h2></div><span class="role-badge" id="roleBadge">Company HR</span></div>
+              <p class="evaluation-intro">Set the role requirements, then review candidate marks, CGPA, backlogs and skills before recording an eligibility decision.</p>
+              <div class="criteria-bar">
+                <label>Minimum marks <input id="minimumMarks" type="number" min="0" max="100" value="65" /></label>
+                <label>Minimum CGPA <input id="minimumCgpa" type="number" min="0" max="10" step="0.1" value="7.5" /></label>
+                <label>Maximum backlogs <input id="maximumBacklogs" type="number" min="0" max="10" value="0" /></label>
+                <button id="evaluateButton" class="gold-btn" type="button">Evaluate candidates</button>
+              </div>
+              <div class="student-profile-heading"><div><strong>Student skills directory</strong><span>Every registered student, not only placed candidates</span></div><label class="skill-search"><span>⌕</span><input id="skillSearch" type="search" placeholder="Search a skill or student" /></label></div>
+              <div class="candidate-list" id="candidateList"></div>
+            </article>
+          </div>
+
+          <aside class="dashboard-column side-column">
+            <article class="dashboard-card quick-card">
+              <div class="card-heading"><div><span class="eyebrow subtle">Your activity</span><h2>Career snapshot</h2></div></div>
+              <div class="snapshot-grid"><div><strong>24</strong><span>Profile views</span></div><div><strong>18</strong><span>Applications</span></div><div><strong>6</strong><span>Shortlists</span></div><div><strong>3</strong><span>Interviews</span></div></div>
+            </article>
+            <article class="dashboard-card network-card">
+              <div class="card-heading"><div><span class="eyebrow subtle">People you may know</span><h2>Grow your network</h2></div></div>
+              <div class="network-list"><div class="network-person"><span class="person-avatar">RK</span><div><strong>Rohan Kulkarni</strong><span>Product Designer at Microsoft</span></div><button class="connect-btn" type="button">Connect</button></div><div class="network-person"><span class="person-avatar coral">NS</span><div><strong>Neha Shah</strong><span>Talent Partner at Google</span></div><button class="connect-btn" type="button">Connect</button></div><div class="network-person"><span class="person-avatar violet">VP</span><div><strong>Vikram Patel</strong><span>Alumni · Software Engineer</span></div><button class="connect-btn" type="button">Connect</button></div></div>
+            </article>
+            <article class="dashboard-card tip-card"><span class="tip-icon">✦</span><div><strong>Profile tip</strong><p>Add one project with measurable results to improve your visibility by 18%.</p></div></article>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="profileDialog" class="profile-dialog">
+      <form id="profileForm" method="dialog">
+        <div class="dialog-heading"><div><span class="eyebrow subtle">Professional profile</span><h2>Tell your story</h2></div><button id="closeDialog" class="dialog-close" type="button" aria-label="Close profile editor">×</button></div>
+        <label>Full name<input id="editName" name="name" required /></label>
+        <label>Professional headline<input id="editHeadline" name="headline" required /></label>
+        <div class="form-two-col"><label>College or company<input id="editOrganization" name="organization" required /></label><label>Location<input id="editLocation" name="location" required /></label></div>
+        <label>Skills <span class="label-note">Separate skills with commas</span><input id="editSkills" name="skills" required /></label>
+        <button class="gold-btn full-width" type="submit">Save profile</button>
+      </form>
+    </dialog>
+    <script src="data.js?v=20261210-2"></script>
+    <script src="database.js?v=20261210-2"></script>
+    <script src="theme.js?v=20260908-3"></script>
+    <script src="sound.js"></script>
+    <script src="auth-api.js?v=20261210-1"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

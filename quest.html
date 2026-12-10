@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quest | PlacementPilot</title>
+    <link rel="stylesheet" href="style.css?v=20261210-11" />
+  </head>
+  <body class="dashboard-page role-page">
+    <div class="dashboard-shell">
+      <header class="dashboard-topbar">
+        <a id="questHomeLink" class="dashboard-brand" href="student-dashboard.html">
+          <span class="brand-mark">P</span>
+          <span><strong>PlacementPilot</strong><small id="questBrandSubtitle">Quest</small></span>
+        </a>
+        <nav id="questNav" class="dashboard-nav" aria-label="Quest navigation"></nav>
+        <div class="quest-header-actions">
+          <button id="rankingButton" class="outline-btn" type="button" aria-expanded="false" aria-controls="leaderboardPanel">Ranking</button>
+          <button id="logoutButton" class="outline-btn" type="button">Log out</button>
+        </div>
+      </header>
+
+      <main class="dashboard-main quest-page-main">
+        <section class="dashboard-welcome quest-welcome">
+          <div>
+            <span id="questEyebrow" class="eyebrow">Coding challenges</span>
+            <h1 id="questHeading">Quest</h1>
+            <p id="questDescription">Solve coding problems, submit your work, and earn points when it is verified.</p>
+          </div>
+        </section>
+
+        <section id="collegeGroupSection" class="dashboard-card quest-panel" hidden>
+          <div class="card-heading">
+            <div><span class="eyebrow subtle">TPO student group</span><h2>College group</h2></div>
+            <strong id="collegeGroupCount" class="quest-count"></strong>
+          </div>
+          <form id="collegeGroupForm" class="quest-inline-form">
+            <label for="collegeGroupName">College name used to group students</label>
+            <div><input id="collegeGroupName" maxlength="120" required /><button class="gold-btn" type="submit">Save college</button></div>
+          </form>
+          <p id="collegeGroupHelp" class="label-note"></p>
+          <div id="collegeStudentList" class="quest-roster"></div>
+        </section>
+
+        <section id="createQuestSection" class="dashboard-card quest-panel" hidden>
+          <div class="card-heading">
+            <div><span class="eyebrow subtle">Publish a challenge</span><h2 id="createQuestHeading">Send a quest</h2></div>
+          </div>
+          <form id="createQuestForm" class="quest-create-form">
+            <label for="questTemplate">Starter problem</label>
+            <select id="questTemplate" required></select>
+            <article id="questTemplatePreview" class="quest-template-preview"></article>
+            <p id="questAudienceNote" class="label-note"></p>
+            <button class="gold-btn" type="submit">Publish quest</button>
+          </form>
+        </section>
+
+        <section id="managedQuestSection" class="dashboard-card quest-panel" hidden>
+          <div class="card-heading">
+            <div><span class="eyebrow subtle">Your published challenges</span><h2>Submissions to review</h2></div>
+          </div>
+          <div id="managedQuestList" class="quest-list"></div>
+        </section>
+
+        <section id="studentQuestSection" class="dashboard-card quest-panel">
+          <div class="card-heading">
+            <div><span class="eyebrow subtle">Available now</span><h2 id="availableQuestHeading">Your quests</h2></div>
+          </div>
+          <div id="questList" class="quest-list"></div>
+        </section>
+
+        <section id="leaderboardPanel" class="ranking-sidebar" aria-labelledby="leaderboardHeading" hidden>
+          <div class="card-heading">
+            <div><span class="eyebrow subtle" id="leaderboardScope">Global ranking</span><h2 id="leaderboardHeading">Student ranking</h2></div>
+            <div class="ranking-sidebar-actions">
+              <button id="refreshRankingButton" class="outline-btn" type="button">Refresh</button>
+              <button id="closeRankingButton" class="outline-btn" type="button" aria-label="Close rankings">×</button>
+            </div>
+          </div>
+          <div id="yourRanking" class="your-ranking"></div>
+          <div id="leaderboardList" class="quest-leaderboard"></div>
+        </section>
+        <button id="rankingBackdrop" class="ranking-backdrop" type="button" aria-label="Close rankings" hidden></button>
+        <p id="questStatus" class="quest-status" role="status" aria-live="polite"></p>
+      </main>
+    </div>
+    <script src="theme.js?v=20260908-3"></script>
+    <script src="sound.js"></script>
+    <script src="auth-api.js?v=20261210-3"></script>
+    <script src="quest.js?v=20261210-7"></script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Approval Pending | PlacementPilot</title>
+    <link rel="stylesheet" href="style.css?v=20261210-11" />
+  </head>
+  <body class="dashboard-page role-page">
+    <div class="dashboard-shell">
+      <header class="dashboard-topbar">
+        <a class="dashboard-brand" href="index.html">
+          <span class="brand-mark">P</span>
+          <span><strong>PlacementPilot</strong><small>Access request</small></span>
+        </a>
+        <nav class="dashboard-nav"><a href="quest.html">Quest preview</a></nav>
+        <button id="pendingLogoutButton" class="outline-btn" type="button">Log out</button>
+      </header>
+      <main class="dashboard-main admin-page-main">
+        <section class="dashboard-welcome">
+          <div>
+            <span class="eyebrow">Administrator approval required</span>
+            <h1 id="pendingHeading">Complete your profile</h1>
+            <p>Your account is pending review. You can browse published Quest challenges, but company and student information and publishing tools stay unavailable until an administrator approves your access.</p>
+          </div>
+        </section>
+        <section class="dashboard-card admin-access-card">
+          <div class="card-heading">
+            <div>
+              <span class="eyebrow subtle">First-time setup</span>
+              <h2 id="pendingFormHeading">Role information</h2>
+            </div>
+          </div>
+          <form id="pendingRoleProfileForm" class="admin-role-form">
+            <label>
+              Full name
+              <input id="pendingName" type="text" maxlength="120" required />
+            </label>
+            <label id="pendingOrganizationField" hidden>
+              <span id="pendingOrganizationLabel">Company or institute</span>
+              <input id="pendingOrganization" type="text" maxlength="120" />
+            </label>
+            <label id="pendingCollegeField" hidden>
+              College
+              <input id="pendingCollege" type="text" maxlength="120" />
+            </label>
+            <button id="savePendingProfileButton" class="gold-btn" type="submit">Save profile</button>
+          </form>
+          <p id="pendingProfileStatus" class="admin-access-status" role="status" aria-live="polite"></p>
+          <p id="pendingNotificationStatus" class="label-note"></p>
+          <a class="secondary-btn" href="quest.html">View published Quest challenges</a>
+        </section>
+      </main>
+    </div>
+    <script src="auth-api.js?v=20261210-4"></script>
+    <script src="pending-access.js?v=20261210-1"></script>
+  </body>
+</html>

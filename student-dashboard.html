@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candidate Dashboard | PlacementPilot</title>
+    <link rel="stylesheet" href="style.css?v=20261210-9" />
+  </head>
+  <body class="dashboard-page role-page" data-role="student">
+    <div class="dashboard-shell">
+      <header class="dashboard-topbar">
+        <a class="dashboard-brand" href="index.html"><span class="brand-mark">P</span><span><strong>PlacementPilot</strong><small>Candidate workspace</small></span></a>
+        <nav class="dashboard-nav"><a class="active" href="index.html">Dashboard</a><a href="#profile" data-student-section="profile">My profile</a><a href="quest.html">Quest</a><a href="jobs.html">Jobs</a></nav>
+        <label class="top-friend-search"><span>⌕</span><input id="collegeStudentSearch" type="search" placeholder="Find students" aria-label="Search college group" /></label><button id="logoutButton" class="outline-btn" type="button">Log out</button>
+      </header>
+      <main class="dashboard-main">
+        <section class="dashboard-welcome" id="overview"><div><span class="eyebrow">Candidate dashboard</span><h1>Build your professional presence.</h1><p>Manage your profile and apply for roles matched to your skills.</p></div><div class="profile-progress"><div class="progress-ring"><span id="studentProfileStrength">0%</span></div><div><strong>Profile strength</strong><span id="studentProfileHint">Complete your profile details</span></div></div></section>
+        <section class="dashboard-layout"><div class="dashboard-column">
+          <article class="dashboard-card profile-card" id="profile"><div class="profile-cover" id="studentProfileCover"></div><div class="profile-body"><div class="profile-avatar" id="studentProfileAvatar"><img id="studentProfileAvatarImage" alt="Profile photo" /><span id="studentProfileInitials">DS</span></div><div class="profile-heading"><div><h2 id="studentProfileName">Student</h2><p id="studentProfileBio"></p></div><button id="editProfileButton" class="gold-btn" type="button">Edit profile</button></div><div class="profile-meta"><span>Candidate</span><span>•</span><span id="studentProfileCollege"></span></div><div class="profile-skills" id="studentProfileSkills"></div><div id="studentProfileResumeBox" class="resume-card" hidden><span class="resume-mark">CV</span><div><strong id="studentProfileResumeName">Resume</strong><span>Professional document</span></div><a id="studentProfileResume" class="resume-link" target="_blank" rel="noopener">Open</a></div></div></article>
+          <article class="dashboard-card" id="friends">
+            <div class="card-heading"><h2>My friends</h2></div>
+            <div class="friend-list" id="savedFriendList"></div>
+            <div class="card-heading friend-list-heading"><h2>Students at your college</h2><strong id="collegeStudentCount" class="quest-count"></strong></div>
+            <div class="friend-list" id="collegeStudentList"></div>
+          </article>
+        </div><aside class="dashboard-column side-column"><article class="dashboard-card quick-card"><div class="card-heading"><div><span class="eyebrow subtle">Your progress</span><h2>Career snapshot</h2></div></div><div class="snapshot-grid"><div><strong id="studentProfileViews">0</strong><span>Profile views</span></div><div><strong id="studentApplications">0</strong><span>Applications</span></div><div><strong id="studentShortlists">0</strong><span>Shortlists</span></div><div><strong id="studentInterviews">0</strong><span>Interviews</span></div></div></article><article class="dashboard-card tip-card"><span class="tip-icon">✦</span><div><strong>Candidate tip</strong><p>Add measurable results to your projects to improve recruiter visibility.</p></div></article></aside></section>
+      </main>
+    </div>
+    <dialog id="studentEditDialog" class="profile-dialog">
+      <form id="studentEditForm">
+        <div class="dialog-heading"><div><span class="eyebrow subtle">Account profile</span><h2>Edit your details</h2></div><button id="closeStudentEdit" class="dialog-close" type="button" aria-label="Close profile editor">×</button></div>
+        <label>Full name<input id="editStudentName" name="name" required /></label>
+        <label>Phone number<div class="phone-inline"><select id="editStudentCountryCode" name="countryCode" aria-label="Country code" required></select><input id="editStudentPhone" name="phoneNumber" type="tel" inputmode="numeric" pattern="[0-9]{7,15}" title="Enter 7 to 15 digits" required /></div></label>
+        <label>Email address<input id="editStudentEmail" name="email" type="email" required /></label>
+        <label>Qualification<input id="editStudentQualification" name="qualification" required /></label>
+        <fieldset class="skill-fieldset"><legend>Skills</legend><div class="skill-picker"><label><input type="checkbox" name="skills" value="JavaScript" />JavaScript</label><label><input type="checkbox" name="skills" value="Python" />Python</label><label><input type="checkbox" name="skills" value="Java" />Java</label><label><input type="checkbox" name="skills" value="C++" />C++</label><label><input type="checkbox" name="skills" value="React" />React</label><label><input type="checkbox" name="skills" value="Node.js" />Node.js</label><label><input type="checkbox" name="skills" value="HTML" />HTML</label><label><input type="checkbox" name="skills" value="CSS" />CSS</label><label><input type="checkbox" name="skills" value="SQL" />SQL</label><label><input type="checkbox" name="skills" value="PostgreSQL" />PostgreSQL</label><label><input type="checkbox" name="skills" value="MongoDB" />MongoDB</label><label><input type="checkbox" name="skills" value="Data structures" />Data structures</label><label><input type="checkbox" name="skills" value="Algorithms" />Algorithms</label><label><input type="checkbox" name="skills" value="Machine learning" />Machine learning</label><label><input type="checkbox" name="skills" value="Data analysis" />Data analysis</label><label><input type="checkbox" name="skills" value="AWS" />AWS</label><label><input type="checkbox" name="skills" value="Azure" />Azure</label><label><input type="checkbox" name="skills" value="Git" />Git</label><label><input type="checkbox" name="skills" value="Docker" />Docker</label><label><input type="checkbox" name="skills" value="Communication" />Communication</label><label><input type="checkbox" name="skills" value="Leadership" />Leadership</label><label><input type="checkbox" name="skills" value="Problem solving" />Problem solving</label></div></fieldset>
+        <label>Bio<textarea id="editStudentBio" name="bio" rows="4" maxlength="500" required></textarea></label>
+        <label>Profile picture<img id="editStudentPicturePreview" class="picture-example" alt="Current profile picture preview" /><input id="editStudentPicture" name="picture" type="file" accept="image/*" /></label>
+        <label>Profile banner
+          <div class="banner-gallery" aria-label="Banner examples">
+            <button type="button" class="banner-choice banner-choice-two" data-banner-example="two" aria-label="Select green landscape banner"></button>
+            <button type="button" class="banner-choice banner-choice-three" data-banner-example="three" aria-label="Select blue landscape banner"></button>
+            <button type="button" class="banner-choice banner-choice-four" data-banner-example="four" aria-label="Select sunset landscape banner"></button>
+            <button type="button" class="banner-choice banner-choice-five" data-banner-example="five" aria-label="Select rose landscape banner"></button>
+            <button type="button" class="banner-choice banner-choice-six" data-banner-example="six" aria-label="Select ocean landscape banner"></button>
+            <button type="button" class="banner-choice banner-choice-seven" data-banner-example="seven" aria-label="Select forest landscape banner"></button>
+            <button type="button" class="banner-choice banner-choice-eight" data-banner-example="eight" aria-label="Select midnight landscape banner"></button>
+          </div>
+          <input id="editStudentBanner" name="banner" type="file" accept="image/*" />
+        </label>
+        <label>CV or resume<input id="editStudentResume" name="resume" type="file" accept=".pdf,.doc,.docx" /></label>
+        <button class="gold-btn full-width" type="submit">Save changes</button>
+      </form>
+    </dialog>
+    <dialog id="studentOnboardingDialog" class="profile-dialog onboarding-dialog">
+      <form id="studentOnboardingForm">
+        <div class="dialog-heading">
+          <div><span class="eyebrow subtle">First-time setup</span><h2>Complete your student profile</h2></div>
+        </div>
+        <p class="evaluation-intro">Complete these details before entering your dashboard.</p>
+        <div class="form-two-col">
+          <label>Full name<input id="onboardingName" name="name" required /></label>
+          <label>Phone number<div class="phone-inline"><select id="onboardingCountryCode" name="countryCode" aria-label="Country code" required></select><input id="onboardingPhone" name="phoneNumber" type="tel" inputmode="numeric" pattern="[0-9]{7,15}" title="Enter 7 to 15 digits" required /></div></label>
+        </div>
+        <fieldset class="cgpa-fieldset">
+          <legend>Phone verification</legend>
+          <p class="label-note">Verify your number to enable SMS password recovery. You can continue with email recovery if you skip verification.</p>
+          <button id="sendOnboardingPhoneCode" class="secondary-btn full-width" type="button">Send verification code</button>
+          <label id="onboardingPhoneCodeField" hidden>
+            Six-digit SMS verification code
+            <input id="onboardingPhoneCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" />
+          </label>
+          <button id="verifyOnboardingPhoneCode" class="gold-btn full-width" type="button" hidden>Verify phone</button>
+          <p id="onboardingPhoneStatus" class="recovery-status" role="status" aria-live="polite"></p>
+        </fieldset>
+        <div class="form-two-col">
+          <label>College name<input id="onboardingCollege" name="college" required /></label>
+          <label>Pass-out year<input id="onboardingPassout" name="passoutYear" type="number" min="1900" max="2100" required /></label>
+        </div>
+        <div class="form-two-col">
+          <label>Additional qualification<input id="onboardingQualification" name="qualification" required /></label>
+          <label>Department / branch<input id="onboardingBranch" name="branch" required /></label>
+        </div>
+        <fieldset class="cgpa-fieldset">
+          <legend>Semester CGPA</legend>
+          <div class="form-four-col">
+            <label>Semester 1<input name="semester1" type="number" min="0" max="10" step="0.01" required /></label>
+            <label>Semester 2<input name="semester2" type="number" min="0" max="10" step="0.01" required /></label>
+            <label>Semester 3<input name="semester3" type="number" min="0" max="10" step="0.01" required /></label>
+            <label>Semester 4<input name="semester4" type="number" min="0" max="10" step="0.01" required /></label>
+          </div>
+        </fieldset>
+        <fieldset class="skill-fieldset"><legend>Skills</legend><div class="skill-picker"><label><input type="checkbox" name="skills" value="JavaScript" required />JavaScript</label><label><input type="checkbox" name="skills" value="Python" />Python</label><label><input type="checkbox" name="skills" value="Java" />Java</label><label><input type="checkbox" name="skills" value="C++" />C++</label><label><input type="checkbox" name="skills" value="React" />React</label><label><input type="checkbox" name="skills" value="Node.js" />Node.js</label><label><input type="checkbox" name="skills" value="HTML" />HTML</label><label><input type="checkbox" name="skills" value="CSS" />CSS</label><label><input type="checkbox" name="skills" value="SQL" />SQL</label><label><input type="checkbox" name="skills" value="PostgreSQL" />PostgreSQL</label><label><input type="checkbox" name="skills" value="MongoDB" />MongoDB</label><label><input type="checkbox" name="skills" value="Data structures" />Data structures</label><label><input type="checkbox" name="skills" value="Algorithms" />Algorithms</label><label><input type="checkbox" name="skills" value="Machine learning" />Machine learning</label><label><input type="checkbox" name="skills" value="Data analysis" />Data analysis</label><label><input type="checkbox" name="skills" value="AWS" />AWS</label><label><input type="checkbox" name="skills" value="Azure" />Azure</label><label><input type="checkbox" name="skills" value="Git" />Git</label><label><input type="checkbox" name="skills" value="Docker" />Docker</label><label><input type="checkbox" name="skills" value="Communication" />Communication</label><label><input type="checkbox" name="skills" value="Leadership" />Leadership</label><label><input type="checkbox" name="skills" value="Problem solving" />Problem solving</label></div></fieldset>
+        <label>Bio<textarea name="bio" rows="3" maxlength="500" required></textarea></label>
+        <label>Profile picture<input id="onboardingPicture" name="picture" type="file" accept="image/*" required /></label>
+        <label>CV or resume<input id="onboardingResume" name="resume" type="file" accept=".pdf,.doc,.docx" required /></label>
+        <button class="gold-btn full-width" type="submit">Save profile and continue</button>
+      </form>
+    </dialog>
+    <script src="data.js?v=20261210-2"></script>
+    <script src="database.js?v=20261210-2"></script>
+    <script src="theme.js?v=20260908-3"></script>
+    <script src="sound.js"></script>
+    <script src="auth-api.js?v=20261210-1"></script>
+    <script src="role-dashboard.js?v=20261210-9"></script>
+  </body>
+</html>

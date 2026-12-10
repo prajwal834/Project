@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jobs | PlacementPilot</title>
+    <link rel="stylesheet" href="style.css?v=20261210-9" />
+  </head>
+  <body class="dashboard-page role-page">
+    <div class="dashboard-shell">
+      <header class="dashboard-topbar">
+        <a class="dashboard-brand" href="index.html">
+          <span class="brand-mark">P</span>
+          <span><strong>PlacementPilot</strong><small>Student jobs</small></span>
+        </a>
+        <nav class="dashboard-nav" aria-label="Student navigation">
+          <a href="index.html">Dashboard</a>
+          <a href="student-dashboard.html#profile">My profile</a>
+          <a href="quest.html">Quest</a>
+          <a class="active" href="jobs.html" aria-current="page">Jobs</a>
+        </nav>
+        <button id="logoutButton" class="outline-btn" type="button">Log out</button>
+      </header>
+      <main class="dashboard-main jobs-page-main">
+        <section class="dashboard-welcome">
+          <div>
+            <span class="eyebrow">Career opportunities</span>
+            <h1>Available jobs</h1>
+            <p>Browse available job listings and clearly marked sample roles.</p>
+          </div>
+          <strong id="jobListingCount" class="quest-count">Loading jobs…</strong>
+        </section>
+        <section class="dashboard-card">
+          <div class="card-heading">
+            <div><span class="eyebrow subtle">Open roles</span><h2>Job listings</h2></div>
+            <label class="search-field">
+              <span>⌕</span>
+              <input id="jobSearch" type="search" placeholder="Search title, company, or location" aria-label="Search jobs" />
+            </label>
+          </div>
+          <div id="jobListingStatus" class="label-note" role="status" aria-live="polite"></div>
+          <div id="jobListingList" class="job-feed"></div>
+        </section>
+      </main>
+    </div>
+    <script src="data.js?v=20261210-2"></script>
+    <script src="database.js?v=20261210-2"></script>
+    <script src="theme.js?v=20260908-3"></script>
+    <script src="sound.js"></script>
+    <script src="auth-api.js?v=20261210-3"></script>
+    <script src="jobs.js?v=20261210-2"></script>
+  </body>
+</html>
